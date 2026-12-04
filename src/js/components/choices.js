@@ -25,9 +25,9 @@ document.querySelectorAll('[data-choices]')?.forEach((element) => {
     inner.insertAdjacentHTML(
       'beforeend',
       `
-        <span class="icon">
-          <svg>
-            <use xlink:href="img/icons/dropdown.svg#svg-dropdown"></use>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.5 5L8 11L14.5 5" stroke="currentColor"/>
           </svg>
         </span>
       `
