@@ -155,6 +155,9 @@
   font-size: 15px; font-weight: 700; color: var(--lk-ink-2);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+/* источник предыдущих показаний: лейбл приглушён, значение ярче */
+.lk-field-src { margin-top: 6px; font-size: 11px; line-height: 1.4; color: var(--lk-muted); }
+.lk-field-src-val { color: var(--lk-ink-3); font-weight: 600; }
 
 /* результаты расчёта */
 .lk-calc {

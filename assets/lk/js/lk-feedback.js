@@ -25,7 +25,8 @@
     { id: 't-charges',   name: 'Вопросы по начислениям/проведение перерасчета' },
     { id: 't-lk',        name: 'Вопросы по работе личного кабинета' },
     { id: 't-changes',   name: 'Внесение изменений по договору' },
-    { id: 't-meters',    name: 'Вопросы по приборам учёта (неисправность/замена/допуск)' },
+    { id: 't-meters',    name: 'Вопросы по приборам учёта (неисправность/замена/допуск)',
+      hint: 'Источник показаний расчетного прибора учета указан на странице Передачи показаний' },
     { id: 't-refund',    name: 'Возврат/перенос денежных средств' },
     { id: 't-terminate', name: 'Расторжение договора' },
     { id: 't-other',     name: 'Прочее' }
@@ -227,6 +228,18 @@
       o.value = it.value;
       select.appendChild(o);
     });
+  }
+
+  // Подсказка под темой обращения: текст задаёт справочник тем (в бою — бэкенд).
+  // Видна, только когда у выбранной темы есть hint.
+  function updateTopicHint() {
+    var hint = nodes.form.querySelector('[data-topic-hint]');
+    if (!hint) return;
+    var name = document.getElementById('lk-fb-topic').value;
+    var topic = TOPICS.filter(function (t) { return t.name === name; })[0];
+    var text = topic && topic.hint ? topic.hint : '';
+    hint.textContent = text;
+    hint.hidden = !text;
   }
 
   /* ======================================================================
@@ -653,6 +666,7 @@
 
     if (text) nodes.form.message.value = text;
 
+    updateTopicHint();
     openNew();
   }
 
@@ -778,6 +792,9 @@
     fillSelect(document.getElementById('lk-fb-topic'),
       TOPICS.map(function (t) { return { value: t.name, label: t.name }; }),
       'Выберите тему обращения');
+
+    document.getElementById('lk-fb-topic').addEventListener('change', updateTopicHint);
+    updateTopicHint();
 
     initFiles();
     initNewToggle();
