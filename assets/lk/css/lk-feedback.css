@@ -23,6 +23,13 @@
 .lk-form-row { margin-bottom: 16px; }
 .lk-form-row:last-of-type { margin-bottom: 0; }
 
+/* подсказка под полем: информационная плашка, не ошибка */
+.lk-form-hint {
+  margin-top: 6px; padding: 6px 10px;
+  background: var(--lk-blue-bg); border-radius: var(--lk-r-sm);
+  font-size: 11px; line-height: 1.45; color: var(--lk-ink-3);
+}
+
 .lk-form-foot {
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   margin-top: 20px; padding-top: 16px;
